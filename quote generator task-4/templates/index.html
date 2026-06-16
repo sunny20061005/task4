@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quote Generator with History</title>
+</head>
+<body>
+    <h1>Quote Hub</h1>
+
+    <button onclick="getQuote()">Generate New Quote</button>
+
+    <h3 id="quote"></h3>
+    <p id="author"></p>
+
+    <h2>Quote History</h2>
+    <ul id="history"></ul>
+
+<script>
+function getQuote() {
+    fetch('/get_quote')
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById('quote').innerHTML = data.quote;
+        document.getElementById('author').innerHTML = "- " + data.author;
+        loadHistory();
+    });
+}
+
+function loadHistory() {
+    fetch('/history')
+    .then(res => res.json())
+    .then(data => {
+        let output = "";
+        data.forEach(item => {
+            output += `<li>${item.quote} - ${item.author}</li>`;
+        });
+        document.getElementById('history').innerHTML = output;
+    });
+}
+
+loadHistory();
+</script>
+</body>
+</html>
